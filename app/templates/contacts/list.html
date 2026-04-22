@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Your Contacts</h3>
+    <a href="{{ url_for('contacts.add_contact') }}">Add Contact</a>
+</div>
+
+{% if contacts %}
+<table class="table table-striped table-bordered shadow-sm">
+    <tr class="table-dark">
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for c in contacts %}
+    <tr>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>{{ c[3] }}</td>
+    <td>
+        <a href="{{ url_for('contacts.edit_contact', id=c[0]) }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{{ url_for('contacts.delete_contact', id=c[0]) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this contact?');">Delete</a>
+    </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="alert alert-secondary text-center">
+    No contacts yet. Click <b>Add Contact</b> to get started.
+</div>
+{% endif %}
+
+{% endblock %}
